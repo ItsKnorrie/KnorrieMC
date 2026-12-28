@@ -69,7 +69,7 @@
       z-index: 1;
     }
 
-    /* Navigation Bar — Fixed spacing so it never overlaps content */
+    /* Navigation Bar */
     header {
       position: sticky;
       top: 18px;
@@ -160,9 +160,10 @@
       box-shadow: 0 6px 18px rgba(88, 101, 242, 0.45);
     }
 
-    /* Generous top spacing below sticky navbar */
-    main {
-      padding: 56px 0 84px;
+    /* Generous top spacing below sticky navbar (higher specificity than .container) */
+    main.container {
+      padding-top: 68px;
+      padding-bottom: 84px;
     }
 
     .page {
@@ -525,8 +526,8 @@
     }
 
     @media (max-width: 760px) {
-      main {
-        padding-top: 40px;
+      main.container {
+        padding-top: 48px;
       }
       .hero {
         grid-template-columns: 1fr;
@@ -734,14 +735,12 @@
       `).join("");
     }
 
-    // Document Title & Global Profile Info
     if (cfg.siteTitle) document.title = cfg.siteTitle;
     document.getElementById("navBrandName").textContent = cfg.creatorName || "knorrie";
     document.getElementById("footerPrefix").textContent = cfg.footerText || "Made with ☕ & autumn leaves by";
     document.getElementById("footerCreatorName").textContent = cfg.creatorName || "knorrie";
     document.getElementById("statusText").textContent = cfg.statusText || "";
 
-    // Profile Picture + Fallback
     document.querySelectorAll("[data-pfp]").forEach(img => {
       img.src = cfg.pfpFile || "pfp.png";
       img.onerror = () => {
@@ -754,13 +753,11 @@
       };
     });
 
-    // Links
     document.querySelectorAll("[data-link='discord']").forEach(el => el.href = cfg.discordUrl || "#");
     document.querySelectorAll("[data-link='youtube']").forEach(el => el.href = cfg.youtubeUrl || "#");
     document.querySelectorAll("[data-link='twitch']").forEach(el => el.href = cfg.twitchUrl || "#");
     document.querySelectorAll("[data-link='tiktok']").forEach(el => el.href = cfg.tiktokUrl || "#");
 
-    // Navigation Labels
     if (cfg.nav) {
       document.getElementById("navHome").textContent = cfg.nav.home;
       document.getElementById("navAbout").textContent = cfg.nav.about;
@@ -769,7 +766,6 @@
       document.getElementById("navDiscordBtnText").textContent = cfg.nav.discordButton;
     }
 
-    // 1. Home Page
     if (cfg.home) {
       document.getElementById("homeEyebrow").textContent = cfg.home.eyebrow;
       document.getElementById("homeTitle").innerHTML =
@@ -792,7 +788,6 @@
       renderCards("homeHighlightsGrid", cfg.home.highlights);
     }
 
-    // 2. About Page
     if (cfg.about) {
       document.getElementById("aboutEyebrow").textContent = cfg.about.eyebrow;
       document.getElementById("aboutTitle").textContent = cfg.about.title;
@@ -813,7 +808,6 @@
       `).join("");
     }
 
-    // 3. Collabs Page
     if (cfg.collabs) {
       document.getElementById("collabsEyebrow").textContent = cfg.collabs.eyebrow;
       document.getElementById("collabsTitle").textContent = cfg.collabs.title;
@@ -825,7 +819,6 @@
       document.getElementById("copyEmailBtn").textContent = cfg.collabs.emailBtnText;
     }
 
-    // 4. Upcoming Page
     if (cfg.upcoming) {
       document.getElementById("upcomingEyebrow").textContent = cfg.upcoming.eyebrow;
       document.getElementById("upcomingTitle").textContent = cfg.upcoming.title;
@@ -846,7 +839,6 @@
       document.getElementById("upcomingCtaBtn").textContent = cfg.upcoming.ctaButton;
     }
 
-    // Multi-page Hash Router (#home, #about, #collabs, #upcoming)
     const pages = ["home", "about", "collabs", "upcoming"];
 
     function navigateTo(route) {
@@ -875,7 +867,6 @@
 
     navigateTo(location.hash.replace("#", ""));
 
-    // Copy Business Email Button
     const copyBtn = document.getElementById("copyEmailBtn");
     const toast = document.getElementById("toast");
     copyBtn.addEventListener("click", async () => {
@@ -890,7 +881,6 @@
       setTimeout(() => toast.classList.remove("show"), 2800);
     });
 
-    // Subtle Warm Fireflies Background Canvas
     const canvas = document.getElementById("fireflies");
     const ctx = canvas.getContext("2d");
     let width, height, flies;
