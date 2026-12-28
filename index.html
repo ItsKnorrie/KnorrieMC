@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>knorrie — Cozy Creator Hub</title>
+  <title>knorrieMC — Cozy Creator Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -54,7 +54,6 @@
       position: relative;
     }
 
-    /* Ambient floating fireflies */
     #fireflies {
       position: fixed;
       inset: 0;
@@ -70,16 +69,16 @@
       z-index: 1;
     }
 
-    /* Navigation Bar */
+    /* Navigation Bar — Fixed spacing so it never overlaps content */
     header {
       position: sticky;
-      top: 16px;
+      top: 18px;
       z-index: 50;
-      padding-top: 16px;
+      margin-top: 18px;
     }
 
     .nav-bar {
-      background: rgba(33, 26, 21, 0.82);
+      background: rgba(33, 26, 21, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
@@ -89,7 +88,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
       flex-wrap: wrap;
     }
 
@@ -161,9 +160,9 @@
       box-shadow: 0 6px 18px rgba(88, 101, 242, 0.45);
     }
 
-    /* Page Sections */
+    /* Generous top spacing below sticky navbar */
     main {
-      padding: 42px 0 80px;
+      padding: 56px 0 84px;
     }
 
     .page {
@@ -186,7 +185,6 @@
       }
     }
 
-    /* Typography */
     h1, h2, h3 {
       font-family: 'Fraunces', serif;
       line-height: 1.2;
@@ -204,9 +202,23 @@
       color: var(--accent-amber);
       background: rgba(242, 166, 90, 0.12);
       border: 1px solid rgba(242, 166, 90, 0.25);
-      padding: 6px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .page-header {
+      margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+      margin-bottom: 12px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      max-width: 62ch;
     }
 
     /* Hero Card */
@@ -513,6 +525,9 @@
     }
 
     @media (max-width: 760px) {
+      main {
+        padding-top: 40px;
+      }
       .hero {
         grid-template-columns: 1fr;
         padding: 30px 24px;
@@ -534,20 +549,20 @@
     <div class="container">
       <div class="nav-bar">
         <a href="#home" class="brand" data-route="home">
-          <img src="pfp.png" alt="knorrie avatar" class="nav-pfp" data-pfp />
-          <span id="navBrandName">knorrie</span>
+          <img src="pfp.png" alt="avatar" class="nav-pfp" data-pfp />
+          <span id="navBrandName">knorrieMC</span>
         </a>
 
         <nav aria-label="Main Navigation">
-          <a href="#home" class="nav-link active" data-route="home">Home</a>
-          <a href="#about" class="nav-link" data-route="about">About Me</a>
-          <a href="#collabs" class="nav-link" data-route="collabs">Collabs</a>
-          <a href="#upcoming" class="nav-link" data-route="upcoming">Upcoming</a>
+          <a href="#home" class="nav-link active" data-route="home" id="navHome">Home</a>
+          <a href="#about" class="nav-link" data-route="about" id="navAbout">About Me</a>
+          <a href="#collabs" class="nav-link" data-route="collabs" id="navCollabs">Collabs</a>
+          <a href="#upcoming" class="nav-link" data-route="upcoming" id="navUpcoming">Upcoming</a>
         </nav>
 
         <a href="#" class="nav-discord" data-link="discord" target="_blank" rel="noopener">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
-          Join Discord
+          <span id="navDiscordBtnText">Join Discord</span>
         </a>
       </div>
     </div>
@@ -558,28 +573,22 @@
     <section id="page-home" class="page active">
       <div class="hero">
         <div>
-          <span class="eyebrow">🍂 Cozy Gaming &amp; Storytelling</span>
-          <h1>Pull up a chair, welcome to <span id="heroCreatorName">knorrie</span>’s den.</h1>
-          <p>
-            Cozy late-night streams, scripted Minecraft adventures, chill builds, and chaotic duo moments. Grab a warm drink and hang out across my channels or hop into the Discord burrow.
-          </p>
+          <span class="eyebrow" id="homeEyebrow"></span>
+          <h1 id="homeTitle"></h1>
+          <p id="homeSubtitle"></p>
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            <a href="#" class="btn-primary" data-link="discord" target="_blank" rel="noopener">
-              Join the Discord Server
-            </a>
-            <a href="#upcoming" class="btn-secondary" data-route="upcoming">
-              See What’s Next →
-            </a>
+            <a href="#" class="btn-primary" data-link="discord" target="_blank" rel="noopener" id="homePrimaryBtn"></a>
+            <a href="#upcoming" class="btn-secondary" data-route="upcoming" id="homeSecondaryBtn"></a>
           </div>
         </div>
 
         <div class="pfp-card">
           <div class="hero-pfp-ring">
-            <img src="pfp.png" alt="knorrie profile picture" class="hero-pfp" data-pfp />
+            <img src="pfp.png" alt="profile picture" class="hero-pfp" data-pfp />
           </div>
           <div class="pfp-status">
             <span class="pulse-dot"></span>
-            <span id="statusText">Currently: Editing &amp; scheming</span>
+            <span id="statusText"></span>
           </div>
         </div>
       </div>
@@ -591,8 +600,8 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
           </div>
           <div class="social-meta">
-            <strong>Discord Server</strong>
-            <span>Hang out &amp; get stream pings</span>
+            <strong id="socialDiscordTitle"></strong>
+            <span id="socialDiscordSub"></span>
           </div>
         </a>
 
@@ -601,8 +610,8 @@
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           </div>
           <div class="social-meta">
-            <strong>YouTube</strong>
-            <span>Storyline episodes &amp; edits</span>
+            <strong id="socialYoutubeTitle"></strong>
+            <span id="socialYoutubeSub"></span>
           </div>
         </a>
 
@@ -611,8 +620,8 @@
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
           </div>
           <div class="social-meta">
-            <strong>Twitch</strong>
-            <span>Live cozy SMP &amp; chill nights</span>
+            <strong id="socialTwitchTitle"></strong>
+            <span id="socialTwitchSub"></span>
           </div>
         </a>
 
@@ -621,196 +630,75 @@
             <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
           </div>
           <div class="social-meta">
-            <strong>TikTok</strong>
-            <span>Short clips, lore &amp; highlights</span>
+            <strong id="socialTiktokTitle"></strong>
+            <span id="socialTiktokSub"></span>
           </div>
         </a>
       </div>
 
       <!-- Featured Highlights -->
-      <div class="grid-3">
-        <div class="card">
-          <h3>🌲 Scripted SMP Lore</h3>
-          <p>Atmospheric vanilla storytelling, custom 3-life mechanics, and duo adventures built from scratch with friends.</p>
-          <div class="tag-row">
-            <span class="tag">Minecraft</span>
-            <span class="tag moss">Storytelling</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>🕯️ Cozy Late-Night Streams</h3>
-          <p>Low-stress building, warm shaders, lo-fi / fantasy background music, and hanging out with chat.</p>
-          <div class="tag-row">
-            <span class="tag">Twitch Live</span>
-            <span class="tag">Chill Vibes</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>🦝 The Community Burrow</h3>
-          <p>Share builds, suggest video ideas, join community recording sessions, and get notified when I go live.</p>
-          <div class="tag-row">
-            <span class="tag berry">Events</span>
-            <span class="tag">Discord</span>
-          </div>
-        </div>
-      </div>
+      <div class="grid-3" id="homeHighlightsGrid"></div>
     </section>
 
     <!-- ==================== 2. ABOUT ME PAGE ==================== -->
     <section id="page-about" class="page">
-      <span class="eyebrow">🦝 Behind the Mask</span>
-      <h1 style="font-size: clamp(1.9rem, 3.5vw, 2.6rem); margin-bottom: 12px;">About knorrie</h1>
-      <p style="color: var(--text-muted); max-width: 62ch; margin-bottom: 28px;">
-        Hey! I’m knorrie—a content creator, builder, and raccoon enthusiast from Belgium who loves turning cozy worlds into cinematic stories.
-      </p>
-
-      <div class="grid-2" style="margin-bottom: 22px;">
-        <div class="card">
-          <h3>Why the Raccoon &amp; Cozy Vibe?</h3>
-          <p>
-            The internet moves fast and loud. I wanted my corner of YouTube, Twitch, and TikTok to feel like stepping into a warm cabin after a rainy walk—autumn foliage, lantern light, dry humor, and genuine friendships.
-          </p>
-          <div class="tag-row">
-            <span class="tag">Autumn Aesthetic</span>
-            <span class="tag moss">Cozy Builds</span>
-            <span class="tag">Dry Humor</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>What I Make</h3>
-          <p>
-            From scripted duo SMP episodes and custom server plugins to short-form TikTok highlights and live Twitch building sessions, everything is hands-on crafted—including custom music, resource packs, and worldbuilding.
-          </p>
-          <div class="tag-row">
-            <span class="tag">YouTube Videos</span>
-            <span class="tag">Twitch Streams</span>
-            <span class="tag">TikTok Clips</span>
-          </div>
-        </div>
+      <div class="page-header">
+        <span class="eyebrow" id="aboutEyebrow"></span>
+        <h1 id="aboutTitle"></h1>
+        <p id="aboutIntro"></p>
       </div>
 
+      <div class="grid-2" style="margin-bottom: 22px;" id="aboutCardsGrid"></div>
+
       <div class="card">
-        <h3>Quick Facts &amp; Loadout</h3>
-        <div class="grid-3" style="margin-top: 14px;">
-          <div>
-            <strong style="color: var(--accent-amber);">Favorite Vibe</strong>
-            <p>Shaders on, rain outside, warm lanterns, and acoustic/fantasy exploration tracks.</p>
-          </div>
-          <div>
-            <strong style="color: var(--accent-moss);">Main Playground</strong>
-            <p>Minecraft Java SMPs, custom server mechanics, and cozy terraformed landscapes.</p>
-          </div>
-          <div>
-            <strong style="color: var(--accent-gold);">Best Way to Hang Out</strong>
-            <p>Drop into the Discord server or catch a live stream on Twitch to chat directly.</p>
-          </div>
-        </div>
+        <h3 id="aboutFactsTitle"></h3>
+        <div class="grid-3" style="margin-top: 14px;" id="aboutFactsGrid"></div>
       </div>
     </section>
 
     <!-- ==================== 3. COLLABS PAGE ==================== -->
     <section id="page-collabs" class="page">
-      <span class="eyebrow">🤝 Create Together</span>
-      <h1 style="font-size: clamp(1.9rem, 3.5vw, 2.6rem); margin-bottom: 12px;">Collabs &amp; Partnerships</h1>
-      <p style="color: var(--text-muted); max-width: 62ch; margin-bottom: 28px;">
-        Always down to team up with fellow creators, SMP organizers, and cozy-friendly brands. Here’s what we can build together.
-      </p>
-
-      <div class="grid-3" style="margin-bottom: 26px;">
-        <div class="card">
-          <h3>🎬 Scripted &amp; SMP Collabs</h3>
-          <p>Guest appearances, duo survival challenges, lore crossovers, or full multi-creator SMP arcs with strong pacing and storytelling.</p>
-          <div class="tag-row">
-            <span class="tag">YouTube</span>
-            <span class="tag moss">SMP Events</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>🎙️ Co-Streams &amp; Chaos</h3>
-          <p>Laid-back Twitch co-streams, mini-game tournaments, or late-night variety sessions with good banter.</p>
-          <div class="tag-row">
-            <span class="tag">Twitch</span>
-            <span class="tag">TikTok Clips</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>💌 Brand &amp; Server Sponsorships</h3>
-          <p>Authentic integrations for indie games, server hosts, peripherals, and creative tools that fit a cozy gaming audience.</p>
-          <div class="tag-row">
-            <span class="tag berry">Sponsorships</span>
-            <span class="tag">Integrations</span>
-          </div>
-        </div>
+      <div class="page-header">
+        <span class="eyebrow" id="collabsEyebrow"></span>
+        <h1 id="collabsTitle"></h1>
+        <p id="collabsIntro"></p>
       </div>
+
+      <div class="grid-3" style="margin-bottom: 26px;" id="collabsCardsGrid"></div>
 
       <div class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
         <div>
-          <h3>Want to pitch an idea?</h3>
-          <p>Send a DM on Discord or copy my business email below with your idea, timeline, and links.</p>
+          <h3 id="collabsCtaTitle"></h3>
+          <p id="collabsCtaDesc"></p>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a href="#" class="btn-primary" data-link="discord" target="_blank" rel="noopener">DM via Discord</a>
-          <button type="button" class="btn-secondary" id="copyEmailBtn">Copy Business Email</button>
+          <a href="#" class="btn-primary" data-link="discord" target="_blank" rel="noopener" id="collabsDiscordBtn"></a>
+          <button type="button" class="btn-secondary" id="copyEmailBtn"></button>
         </div>
       </div>
     </section>
 
     <!-- ==================== 4. UPCOMING PAGE ==================== -->
     <section id="page-upcoming" class="page">
-      <span class="eyebrow">🗺️ On the Horizon</span>
-      <h1 style="font-size: clamp(1.9rem, 3.5vw, 2.6rem); margin-bottom: 12px;">Upcoming Projects &amp; Schedule</h1>
-      <p style="color: var(--text-muted); max-width: 62ch; margin-bottom: 28px;">
-        A peek inside the workshop—what’s currently being recorded, edited, or built behind the scenes.
-      </p>
-
-      <div class="timeline" style="margin-bottom: 28px;">
-        <div class="timeline-item">
-          <span class="status-pill status-progress">In Production</span>
-          <div>
-            <h3>Everfall SMP — Scripted Duo Series</h3>
-            <p style="color: var(--text-muted); margin-top: 6px;">
-              A brand-new vanilla storyline featuring a custom 3-lives system, atmospheric builds, and duo exploration episodes coming to YouTube and TikTok.
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="status-pill status-soon">Coming Soon</span>
-          <div>
-            <h3>Cozy Late-Night Twitch Streams</h3>
-            <p style="color: var(--text-muted); margin-top: 6px;">
-              Chill weekend and evening streams focused on worldbuilding, viewer Q&amp;As, and behind-the-scenes editing sessions.
-            </p>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <span class="status-pill status-planning">In the Workshop</span>
-          <div>
-            <h3>Community Recording Events on Discord</h3>
-            <p style="color: var(--text-muted); margin-top: 6px;">
-              Open community mini-events where Discord members can hop onto the server and appear in upcoming YouTube &amp; TikTok videos.
-            </p>
-          </div>
-        </div>
+      <div class="page-header">
+        <span class="eyebrow" id="upcomingEyebrow"></span>
+        <h1 id="upcomingTitle"></h1>
+        <p id="upcomingIntro"></p>
       </div>
 
+      <div class="timeline" style="margin-bottom: 28px;" id="upcomingTimeline"></div>
+
       <div class="card" style="text-align: center;">
-        <h3>Don’t miss when things drop</h3>
-        <p style="margin-bottom: 18px;">Announcements, sneak peeks, and stream notifications go live in Discord first.</p>
-        <a href="#" class="btn-primary" data-link="discord" target="_blank" rel="noopener">Get Notified on Discord</a>
+        <h3 id="upcomingCtaTitle"></h3>
+        <p style="margin-bottom: 18px;" id="upcomingCtaDesc"></p>
+        <a href="#" class="btn-primary" data-link="discord" target="_blank" rel="noopener" id="upcomingCtaBtn"></a>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <p>Made with ☕ &amp; autumn leaves by <strong id="footerCreatorName" style="color: var(--text-main);">knorrie</strong></p>
+      <p><span id="footerPrefix"></span> <strong id="footerCreatorName" style="color: var(--text-main);"></strong></p>
     </div>
   </footer>
 
@@ -820,27 +708,43 @@
   <script src="config.js"></script>
 
   <script>
-    const cfg = (typeof SITE_CONFIG !== "undefined") ? SITE_CONFIG : {
-      creatorName: "knorrie",
-      pfpFile: "pfp.png",
-      statusText: "Currently: Editing & scheming",
-      discordUrl: "https://discord.gg/your-invite-code",
-      youtubeUrl: "https://www.youtube.com/@itsknorrie",
-      twitchUrl: "https://www.twitch.tv/itsknorrie",
-      tiktokUrl: "https://www.tiktok.com/@itsknorrie",
-      businessEmail: "business@knorrie.gg"
-    };
+    const cfg = (typeof SITE_CONFIG !== "undefined") ? SITE_CONFIG : {};
 
-    // Apply config values
-    document.getElementById("navBrandName").textContent = cfg.creatorName;
-    document.getElementById("heroCreatorName").textContent = cfg.creatorName;
-    document.getElementById("footerCreatorName").textContent = cfg.creatorName;
-    document.getElementById("statusText").textContent = cfg.statusText;
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
+    function renderCards(containerId, cards) {
+      const container = document.getElementById(containerId);
+      if (!container || !Array.isArray(cards)) return;
+      container.innerHTML = cards.map(card => `
+        <div class="card">
+          <h3>${escapeHtml(card.title)}</h3>
+          <p>${escapeHtml(card.description)}</p>
+          ${Array.isArray(card.tags) && card.tags.length ? `
+            <div class="tag-row">
+              ${card.tags.map(t => `<span class="tag ${escapeHtml(t.color || 'gold')}">${escapeHtml(t.text)}</span>`).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    // Document Title & Global Profile Info
+    if (cfg.siteTitle) document.title = cfg.siteTitle;
+    document.getElementById("navBrandName").textContent = cfg.creatorName || "knorrie";
+    document.getElementById("footerPrefix").textContent = cfg.footerText || "Made with ☕ & autumn leaves by";
+    document.getElementById("footerCreatorName").textContent = cfg.creatorName || "knorrie";
+    document.getElementById("statusText").textContent = cfg.statusText || "";
+
+    // Profile Picture + Fallback
     document.querySelectorAll("[data-pfp]").forEach(img => {
-      img.src = cfg.pfpFile;
+      img.src = cfg.pfpFile || "pfp.png";
       img.onerror = () => {
-        // Fallback placeholder if pfp.png hasn't been uploaded yet
         img.src = "data:image/svg+xml;utf8," + encodeURIComponent(
           `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'>
             <rect width='120' height='120' fill='#2a211b'/>
@@ -850,10 +754,97 @@
       };
     });
 
-    document.querySelectorAll("[data-link='discord']").forEach(el => el.href = cfg.discordUrl);
-    document.querySelectorAll("[data-link='youtube']").forEach(el => el.href = cfg.youtubeUrl);
-    document.querySelectorAll("[data-link='twitch']").forEach(el => el.href = cfg.twitchUrl);
-    document.querySelectorAll("[data-link='tiktok']").forEach(el => el.href = cfg.tiktokUrl);
+    // Links
+    document.querySelectorAll("[data-link='discord']").forEach(el => el.href = cfg.discordUrl || "#");
+    document.querySelectorAll("[data-link='youtube']").forEach(el => el.href = cfg.youtubeUrl || "#");
+    document.querySelectorAll("[data-link='twitch']").forEach(el => el.href = cfg.twitchUrl || "#");
+    document.querySelectorAll("[data-link='tiktok']").forEach(el => el.href = cfg.tiktokUrl || "#");
+
+    // Navigation Labels
+    if (cfg.nav) {
+      document.getElementById("navHome").textContent = cfg.nav.home;
+      document.getElementById("navAbout").textContent = cfg.nav.about;
+      document.getElementById("navCollabs").textContent = cfg.nav.collabs;
+      document.getElementById("navUpcoming").textContent = cfg.nav.upcoming;
+      document.getElementById("navDiscordBtnText").textContent = cfg.nav.discordButton;
+    }
+
+    // 1. Home Page
+    if (cfg.home) {
+      document.getElementById("homeEyebrow").textContent = cfg.home.eyebrow;
+      document.getElementById("homeTitle").innerHTML =
+        `${escapeHtml(cfg.home.titleBefore)}<span>${escapeHtml(cfg.home.titleHighlight)}</span>${escapeHtml(cfg.home.titleAfter)}`;
+      document.getElementById("homeSubtitle").textContent = cfg.home.subtitle;
+      document.getElementById("homePrimaryBtn").textContent = cfg.home.primaryButton;
+      document.getElementById("homeSecondaryBtn").textContent = cfg.home.secondaryButton;
+
+      if (cfg.home.socials) {
+        document.getElementById("socialDiscordTitle").textContent = cfg.home.socials.discord.title;
+        document.getElementById("socialDiscordSub").textContent = cfg.home.socials.discord.subtitle;
+        document.getElementById("socialYoutubeTitle").textContent = cfg.home.socials.youtube.title;
+        document.getElementById("socialYoutubeSub").textContent = cfg.home.socials.youtube.subtitle;
+        document.getElementById("socialTwitchTitle").textContent = cfg.home.socials.twitch.title;
+        document.getElementById("socialTwitchSub").textContent = cfg.home.socials.twitch.subtitle;
+        document.getElementById("socialTiktokTitle").textContent = cfg.home.socials.tiktok.title;
+        document.getElementById("socialTiktokSub").textContent = cfg.home.socials.tiktok.subtitle;
+      }
+
+      renderCards("homeHighlightsGrid", cfg.home.highlights);
+    }
+
+    // 2. About Page
+    if (cfg.about) {
+      document.getElementById("aboutEyebrow").textContent = cfg.about.eyebrow;
+      document.getElementById("aboutTitle").textContent = cfg.about.title;
+      document.getElementById("aboutIntro").textContent = cfg.about.intro;
+      renderCards("aboutCardsGrid", cfg.about.cards);
+      document.getElementById("aboutFactsTitle").textContent = cfg.about.factsTitle;
+
+      const colorMap = {
+        amber: "var(--accent-amber)",
+        moss: "var(--accent-moss)",
+        gold: "var(--accent-gold)"
+      };
+      document.getElementById("aboutFactsGrid").innerHTML = (cfg.about.facts || []).map(f => `
+        <div>
+          <strong style="color: ${colorMap[f.color] || 'var(--accent-amber)'};">${escapeHtml(f.label)}</strong>
+          <p>${escapeHtml(f.text)}</p>
+        </div>
+      `).join("");
+    }
+
+    // 3. Collabs Page
+    if (cfg.collabs) {
+      document.getElementById("collabsEyebrow").textContent = cfg.collabs.eyebrow;
+      document.getElementById("collabsTitle").textContent = cfg.collabs.title;
+      document.getElementById("collabsIntro").textContent = cfg.collabs.intro;
+      renderCards("collabsCardsGrid", cfg.collabs.cards);
+      document.getElementById("collabsCtaTitle").textContent = cfg.collabs.ctaTitle;
+      document.getElementById("collabsCtaDesc").textContent = cfg.collabs.ctaDescription;
+      document.getElementById("collabsDiscordBtn").textContent = cfg.collabs.discordBtnText;
+      document.getElementById("copyEmailBtn").textContent = cfg.collabs.emailBtnText;
+    }
+
+    // 4. Upcoming Page
+    if (cfg.upcoming) {
+      document.getElementById("upcomingEyebrow").textContent = cfg.upcoming.eyebrow;
+      document.getElementById("upcomingTitle").textContent = cfg.upcoming.title;
+      document.getElementById("upcomingIntro").textContent = cfg.upcoming.intro;
+
+      document.getElementById("upcomingTimeline").innerHTML = (cfg.upcoming.items || []).map(item => `
+        <div class="timeline-item">
+          <span class="status-pill status-${escapeHtml(item.statusStyle || 'planning')}">${escapeHtml(item.status)}</span>
+          <div>
+            <h3>${escapeHtml(item.title)}</h3>
+            <p style="color: var(--text-muted); margin-top: 6px;">${escapeHtml(item.description)}</p>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("upcomingCtaTitle").textContent = cfg.upcoming.ctaTitle;
+      document.getElementById("upcomingCtaDesc").textContent = cfg.upcoming.ctaDescription;
+      document.getElementById("upcomingCtaBtn").textContent = cfg.upcoming.ctaButton;
+    }
 
     // Multi-page Hash Router (#home, #about, #collabs, #upcoming)
     const pages = ["home", "about", "collabs", "upcoming"];
@@ -888,11 +879,12 @@
     const copyBtn = document.getElementById("copyEmailBtn");
     const toast = document.getElementById("toast");
     copyBtn.addEventListener("click", async () => {
+      const email = cfg.businessEmail || "business@knorrie.gg";
       try {
-        await navigator.clipboard.writeText(cfg.businessEmail);
-        toast.textContent = `Copied: ${cfg.businessEmail}`;
+        await navigator.clipboard.writeText(email);
+        toast.textContent = `Copied: ${email}`;
       } catch {
-        toast.textContent = `Email: ${cfg.businessEmail}`;
+        toast.textContent = `Email: ${email}`;
       }
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 2800);
